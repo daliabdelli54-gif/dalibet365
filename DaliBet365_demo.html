@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaliBet365 — Demo</title>
+<style>
+:root{--bg:#090d18;--panel:#121a2b;--panel2:#19243a;--blue:#1769ff;--gold:#f3c75b;--muted:#9ba9c2;--green:#20c997}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fb;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#0d1424;border-bottom:1px solid #24324c;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:24px;letter-spacing:.3px}.logo span{color:var(--gold)}.wallet{background:#1c2a43;border:1px solid #33496d;padding:9px 14px;border-radius:12px;color:var(--gold);font-weight:800}
+nav{display:flex;gap:8px;padding:12px 5%;overflow:auto;background:#0c1322}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:750;color:white;background:var(--blue)}nav button{white-space:nowrap;background:#1a2740}nav button.active{background:var(--blue)}
+main{max-width:1100px;margin:auto;padding:20px 5% 60px}.hero{background:linear-gradient(120deg,#142c58,#111a2c 65%,#2d2614);border:1px solid #2b4269;padding:24px;border-radius:18px;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:clamp(24px,5vw,38px)}.hero p{color:#c6d2e8;margin:0}.notice{margin-top:14px;background:#332b16;color:#ffe39a;padding:10px 12px;border-radius:10px;font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:var(--panel);border:1px solid #263550;border-radius:15px;padding:15px}.league{color:var(--muted);font-size:12px}.match{font-weight:800;font-size:17px;margin:9px 0}.odds{display:flex;gap:8px}.odds button{flex:1;background:var(--panel2);border:1px solid #354866;color:#eaf1ff}.odds button.selected{background:#174da8;border-color:#62a0ff}.pill{display:inline-block;background:#183b35;color:#8af0cf;border-radius:20px;padding:4px 9px;font-size:11px}
+.game-icon{font-size:30px}.game-card button{width:100%;margin-top:10px}.field{width:100%;padding:11px;border-radius:9px;border:1px solid #354866;background:#0b1220;color:white;margin:7px 0}
+.result{background:#0d1728;border:1px solid #314665;padding:12px;border-radius:10px;margin-top:10px;min-height:44px}
+footer{text-align:center;color:#73829d;padding:20px;font-size:12px}
+@media(max-width:520px){header{padding:12px 4%}.logo{font-size:20px}main{padding:15px 4% 45px}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="logo">DALI<span>BET</span>365 <small style="font-size:10px;color:#9ba9c2">DEMO</small></div><div class="wallet">رصيدك: <b id="balance">10,000</b> نقطة</div></header>
+<nav>
+<button class="active" data-tab="sports">⚽ رياضة</button><button data-tab="casino">🎰 كازينو تجريبي</button><button data-tab="account">👤 حسابي</button>
+</nav>
+<main>
+<section class="hero"><h1>مرحبا بيك في DaliBet365</h1><p>منصة ترفيه تجريبية بتصميم رياضي وكازينو افتراضي.</p><div class="notice">نسخة تجريبية فقط: النقاط افتراضية ولا يمكن شراؤها أو تحويلها إلى أموال أو جوائز حقيقية.</div></section>
+<section id="sports">
+<div class="section-title"><h2>مباريات تجريبية</h2><span class="muted">أمثلة للتجربة فقط</span></div>
+<div class="grid" id="matches"></div>
+<div class="section-title"><h2>قسيمة تجريبية</h2><span class="muted">محاكاة دون أموال</span></div>
+<div class="card"><div id="slip">اختار نتيجة من إحدى المباريات.</div><input id="stake" class="field" type="number" min="1" value="100" aria-label="عدد النقاط"><button onclick="placeBet()">تأكيد الرهان الافتراضي</button><div class="result" id="betResult">النقاط تبقى افتراضية.</div></div>
+</section>
+<section id="casino" hidden>
+<div class="section-title"><h2>ألعاب الكازينو التجريبية</h2><span class="muted">للتسلية فقط</span></div>
+<div class="grid">
+<div class="card game-card"><div class="game-icon">🎡</div><h3>الروليت</h3><p class="muted">اختار أحمر أو أسود وشوف نتيجة عشوائية.</p><button onclick="roulette('أحمر')">جرّب أحمر</button><button onclick="roulette('أسود')" style="background:#3b465a;margin-top:7px">جرّب أسود</button><div class="result" id="rouletteResult">كل تجربة مجانية دون خصم نقاط.</div></div>
+<div class="card game-card"><div class="game-icon">🃏</div><h3>Blackjack مبسّط</h3><p class="muted">اسحب ورقة عشوائية للتجربة.</p><button onclick="cardGame()">اسحب ورقة</button><div class="result" id="cardResult">اضغط للبدء.</div></div>
+<div class="card game-card"><div class="game-icon">🎰</div><h3>آلة الحظ</h3><p class="muted">شوف تركيبة رمزية عشوائية.</p><button onclick="slots()">دوّر</button><div class="result" id="slotsResult">اضغط للعب التجريبي.</div></div>
+</div>
+</section>
+<section id="account" hidden>
+<div class="section-title"><h2>حسابي التجريبي</h2></div>
+<div class="card"><p>رصيد النقاط الافتراضي: <b id="accountBalance">10,000</b></p><p class="muted">لا يوجد دفع أو سحب أو تحويل أموال. يتم حفظ رصيد العرض في هذا المتصفح فقط.</p><button onclick="resetBalance()" style="background:#34445f">إرجاع الرصيد إلى 10,000</button></div>
+</section>
+</main>
+<footer>© DaliBet365 Demo — مشروع ترفيهي افتراضي مستقل، غير تابع لأي منصة مراهنات.</footer>
+<script>
+let balance=Number(localStorage.getItem('dalibet_demo_balance')||10000), selected=null, lastBet=null;
+const games=[{league:'الدوري التجريبي',home:'قرطاج FC',away:'صفاقس United',odds:['2.10','3.20','2.80']},{league:'كأس الأبطال التجريبي',home:'النسر الأزرق',away:'النجمة الذهبية',odds:['1.85','3.50','3.90']},{league:'مباراة ودية افتراضية',home:'Tunis Stars',away:'Sahara Club',odds:['2.45','2.90','2.60']}];
+function fmt(n){return Math.floor(n).toLocaleString('en-US')}
+function update(){document.getElementById('balance').textContent=fmt(balance);document.getElementById('accountBalance').textContent=fmt(balance);localStorage.setItem('dalibet_demo_balance',balance)}
+function render(){document.getElementById('matches').innerHTML=games.map((g,i)=>`<div class="card"><div class="league">${g.league}</div><div class="match">${g.home} <span class="muted">ضد</span> ${g.away}</div><div class="odds">${g.odds.map((o,j)=>`<button class="${selected&&selected.i===i&&selected.j===j?'selected':''}" onclick="choose(${i},${j})">${['1','X','2'][j]}<br><b>${o}</b></button>`).join('')}</div></div>`).join('')}
+function choose(i,j){selected={i,j};document.getElementById('slip').textContent=games[i].home+' ضد '+games[i].away+' — الاختيار '+['فوز الأول','تعادل','فوز الثاني'][j]+' (معامل '+games[i].odds[j]+')';render()}
+function placeBet(){let stake=Number(document.getElementById('stake').value);if(!selected)return alert('اختار نتيجة أولاً');if(!Number.isInteger(stake)||stake<1||stake>balance)return alert('أدخل عدد نقاط صحيحاً ضمن رصيدك');let g=games[selected.i],j=selected.j;balance-=stake;lastBet={stake,odds:Number(g.odds[j]),label:g.home+' ضد '+g.away};update();let win=Math.random()<0.42;let returned=win?Math.floor(stake*lastBet.odds):0;if(win)balance+=returned;update();document.getElementById('betResult').textContent=win?`نتيجة محاكاة: ربحت ${fmt(returned)} نقطة افتراضية!`:`نتيجة محاكاة: لم تصب التوقع. تم خصم ${fmt(stake)} نقطة افتراضية.`;selected=null;render();document.getElementById('slip').textContent='اختار نتيجة جديدة.'}
+function roulette(choice){let result=Math.random()<.5?'أحمر':'أسود';document.getElementById('rouletteResult').textContent='النتيجة العشوائية: '+result+' — '+(choice===result?'اختيارك وافق النتيجة!':'جرّب مرة أخرى.')}
+function cardGame(){let n= Math.floor(Math.random()*13)+1;document.getElementById('cardResult').textContent='سحبت ورقة قيمتها '+n+' — لعبة عرض مبسّطة.'}
+function slots(){let a=['🍒','⭐','🔔','🍋','💎'];let r=[0,1,2].map(()=>a[Math.floor(Math.random()*a.length)]);document.getElementById('slotsResult').textContent=r.join('  ')+(r.every(x=>x===r[0])?' — تطابق!':' — تجربة جديدة.')}
+function resetBalance(){balance=10000;update();alert('تم إرجاع رصيد العرض إلى 10,000 نقطة.')}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['sports','casino','account'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.tab)}));
+render();update();
+</script>
+</body></html>
